@@ -68,6 +68,28 @@
 
         <!-- Top Actions -->
         <div class="profile-top-action">
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            class="visually-hidden-input"
+          />
+          <button
+            type="button"
+            id="changeAvatarBtn"
+            class="btn-primary action-btn"
+          >
+            Change Avatar
+          </button>
+
+          <button
+            type="button"
+            id="editBioBtn"
+            class="btn-secondary action-btn"
+          >
+            Edit Bio
+          </button>
+
           {% if not is_own_profile and session.get('username') %}
           <form action="{{ url_for('content.follow_user', username=profile.username) }}" method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
@@ -100,7 +122,7 @@
           >
             Edit Profile
           </a>
-          {% elif session.get('username') %}
+          {% else %}
           <a
             href="#"
             class="message-icon-btn"
@@ -115,11 +137,40 @@
 
       <p id="statusToast" class="status-toast" aria-live="polite"></p>
 
-      <!-- Bio -->
+      <!-- Bio Box Container + Inline Demo Editor -->
       <div class="bio-box">
         <p id="bioText" class="bio-text">
           {{ profile.bio if profile.bio else "No bio added yet." }}
         </p>
+
+        <form id="bioEditorForm" class="bio-editor-form hidden">
+          <label for="editNameInput" class="editor-label">Display Name</label>
+          <input
+            type="text"
+            id="editNameInput"
+            class="editor-input"
+            placeholder="Enter display name"
+          />
+
+          <label for="editBioInput" class="editor-label">Bio</label>
+          <textarea
+            id="editBioInput"
+            rows="3"
+            class="editor-textarea"
+            placeholder="Write a short bio..."
+          ></textarea>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn-primary action-btn">Save</button>
+            <button
+              type="button"
+              id="cancelBioBtn"
+              class="btn-secondary action-btn"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
 
       <!-- Stats Row (Followers / Following / Posts) -->
@@ -139,7 +190,7 @@
         <div class="stat-item">
           <span class="stat-label">Posts</span>
           <span id="postsCount" class="stat-value"
-            >{{ stats.posts_count }}</span
+            >{{ stats.content_count }}</span
           >
         </div>
       </div>
@@ -161,6 +212,68 @@
       <div class="tab-content">
         <!-- Videos Tab -->
         <div id="videos-tab" class="tab-panel active">
+          <div class="demo-post-bar">
+            <button
+              type="button"
+              id="toggleAddPostBtn"
+              class="btn-primary action-btn"
+            >
+              + Add Demo Post
+            </button>
+          </div>
+
+          <form id="addDemoPostForm" class="demo-post-form hidden">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="postTitleInput" class="editor-label">Title</label>
+                <input
+                  type="text"
+                  id="postTitleInput"
+                  class="editor-input"
+                  placeholder="Demo video title"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="postCategoryInput" class="editor-label"
+                  >Category</label
+                >
+                <input
+                  type="text"
+                  id="postCategoryInput"
+                  class="editor-input"
+                  value="Demo"
+                  placeholder="Category"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="postThumbInput" class="editor-label"
+                >Thumbnail (Optional)</label
+              >
+              <input
+                type="file"
+                id="postThumbInput"
+                accept="image/*"
+                class="editor-file"
+              />
+            </div>
+
+            <div class="editor-actions">
+              <button type="submit" class="btn-primary action-btn">
+                Publish Card
+              </button>
+              <button
+                type="button"
+                id="cancelPostBtn"
+                class="btn-secondary action-btn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+
           {% if videos %}
           <div class="video-grid">
             {% for video in videos %}
