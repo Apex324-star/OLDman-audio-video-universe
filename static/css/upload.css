@@ -1,7 +1,7 @@
 :root {
-  --main-bg-color: #e9e9e6;
-  --elements_bg-180: #ffffff;
-  --elements_bg-90: #ffffff;
+  --main-bg-color: #0f0f0f;
+  --elements_bg-180: #272727;
+  --elements_bg-90: #272727;
 
   --button_bg-hover: linear-gradient(
     rgba(228, 221, 221, 0.247),
@@ -16,13 +16,13 @@
 
   --box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
 
-  --text-main: #202124;
-  --text-muted: #686a70;
-  --border-color: #c9c9c4;
+  --text-main: #f1f1f1;
+  --text-muted: #aaaaaa;
+  --border-color: #3f3f3f;
 }
 
 body {
-  background-color: #fbfbfa;
+  background-color: #0f0f0f;
   color: var(--text-main);
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -38,7 +38,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 1070px;
-  background-color: var(--main-bg-color);
+  background-color: #181818;
   border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 50px 70px;
@@ -62,7 +62,7 @@ body {
 .thumbnail-box {
   width: 100%;
   height: 280px;
-  background: #ffffff;
+  background: #272727;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   display: flex;
@@ -178,7 +178,7 @@ body {
   justify-content: center;
   width: 100%;
   padding: 16px;
-  background: #ffffff;
+  background: #272727;
   border: 1px solid var(--border-color);
   border-radius: 30px;
   color: var(--text-main);
@@ -199,7 +199,7 @@ body {
   width: 280px;
   margin: 0 auto;
   padding: 16px;
-  background: #34363a;
+  background: #ff0033;
   border: 1px solid var(--border-color);
   border-radius: 30px;
   color: #ffffff;
@@ -215,7 +215,7 @@ body {
 .post-btn:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  background: #202226;
+  background: #cc0029;
 }
 
 /* Bottom Progress Red Line */
@@ -283,7 +283,7 @@ body {
 /* Media File Selector Box */
 .media-file-box {
   width: 100%;
-  background: #ffffff;
+  background: #272727;
   border: 1px solid var(--border-color);
   border-radius: 30px;
   margin-bottom: 35px;
@@ -292,8 +292,8 @@ body {
 }
 
 .media-file-box:hover {
-  background: #f2f2ef;
-  border-color: #34363a;
+  background: #303030;
+  border-color: #ff0033;
 }
 
 .media-file-label {

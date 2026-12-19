@@ -1,5 +1,5 @@
 :root {
-  --main-bg-color: #e9e9e6;
+  --main-bg-color: #0f0f0f;
   --elements_bg-180: linear-gradient(180deg, #777a7f 0%, #bdbdbd 100%);
   --elements_bg-90: linear-gradient(90deg, #777a7f 0%, #bdbdbd 100%);
 --button_bg: linear-gradient(
@@ -19,11 +19,11 @@
  --profile_shadow: linear-gradient(180deg, #777a7f 0%, #bdbdbd 100%);
 
 --box-shadow:0 10px 35px rgba(32, 33, 36, 0.12);
- --card-bg: #fbfbfa;
- --border-color: #d8d8d3;
- --accent-color: #34363a;
- --text-main: #242529;
- --text-muted: #74767b;
+ --card-bg: #181818;
+ --border-color: #303030;
+ --accent-color: #ff0033;
+ --text-main: #f1f1f1;
+ --text-muted: #aaaaaa;
 }
 
 /* Base Body Styles */

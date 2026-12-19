@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
 
 :root {
-  --main_gradient: linear-gradient(180deg, #24262a 0%, #e9e9e6 100%);
+  --main_gradient: linear-gradient(180deg, #0f0f0f 0%, #181818 100%);
   --button_bg: linear-gradient(
     180deg,
     #2a0b0b 0%,
@@ -17,7 +17,7 @@
 
   --small_elements_bk: linear-gradient(180deg, #4c1313 23%, #b22d2d 100%);
 
-  --brand-back: #24262a;
+  --brand-back: #0f0f0f;
   --card_gradient: linear-gradient(
     180deg,
     #331212 9%,
@@ -26,13 +26,13 @@
   );
   --audio-nota: linear-gradient(180deg, #4c1313 23%, #b22d2d 100%);
   --blured: linear-gradient(90deg, #45111188 0%, #231414 100%);
-  --surface: #fbfbfa;
-  --surface-raised: #ffffff;
-  --border: #d8d8d3;
-  --text: #242529;
-  --text-muted: #74767b;
-  --accent-color: #34363a;
-  --accent-color-hover: #202226;
+  --surface: #181818;
+  --surface-raised: #272727;
+  --border: #303030;
+  --text: #f1f1f1;
+  --text-muted: #aaaaaa;
+  --accent-color: #ff0033;
+  --accent-color-hover: #cc0029;
   --accent-teal: #5eead4;
   --error: #ff5c6c;
   --success: #5eead4;
@@ -91,10 +91,10 @@ i {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #24262a;
+  background-color: #0f0f0f;
   min-height: 100vh;
   background:
-    linear-gradient(rgba(36, 38, 42, 0.82), rgba(233, 233, 230, 0.72)),
+    linear-gradient(rgba(15, 15, 15, 0.78), rgba(15, 15, 15, 0.72)),
     url(/static/images/caset_image.jpg);
   background-position: center;
   background-attachment: fixed;
