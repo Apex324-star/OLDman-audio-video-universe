@@ -1,13 +1,12 @@
 :root {
-  --main-bg-color: #ececec;
-  --card-bg: #f8f8f8;
-  --border-color: #d4d4d4;
-  --accent-color: #5f6368;
-  --accent-hover: #45484d;
-  --text-main: #202124;
-  --text-muted: #6f7378;
-  --box-shadow: 0 10px 30px rgba(32, 33, 36, 0.12);
-  --banner-bg: linear-gradient(135deg, #777a7f 0%, #b9b9b9 55%, #ededed 100%);
+  --main-bg-color: #231414;
+  --card-bg: #221a1a;
+  --border-color: #382626;
+  --accent-color: #d32f2f;
+  --text-main: #ffffff;
+  --text-muted: #b0a0a0;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --banner-bg: linear-gradient(90deg, #3c0f0f 0%, #902424 97%, #a22929 100%);
 }
 
 body {
@@ -39,7 +38,6 @@ body {
   object-fit: cover;
   background: var(--banner-bg);
   display: block;
-  filter: grayscale(100%);
 }
 
 /* Profile Header */
@@ -60,53 +58,6 @@ body {
   object-fit: cover;
   background-color: var(--card-bg);
   box-shadow: var(--box-shadow);
-}
-
-.profile-top-action {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.action-btn,
-.btn-primary,
-.btn-secondary {
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.action-btn:hover,
-.btn-primary:hover,
-.btn-secondary:hover {
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: var(--accent-color) !important;
-  color: #fff !important;
-  border: 1px solid var(--accent-color) !important;
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover) !important;
-  border-color: var(--accent-hover) !important;
-}
-
-.btn-secondary {
-  background: #fff !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--border-color) !important;
-}
-
-.profile-stats,
-.profile-tabs,
-.bio-box,
-.tab-content {
-  border-color: var(--border-color) !important;
 }
 
 .profile-identity {

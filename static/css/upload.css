@@ -1,14 +1,20 @@
 :root {
-  --main-bg-color: #ececec;
+  --main-bg-color: #231414;
   --elements_bg-180: linear-gradient(
     180deg,
-    #777a7f 0%,
-    #bdbdbd 100%
+    #3c0f0f 0%,
+    #3c0f0f 38%,
+    #3c0f0f 38%,
+    #902424 97%,
+    #a22929 100%
   );
   --elements_bg-90: linear-gradient(
     90deg,
-    #777a7f 0%,
-    #bdbdbd 100%
+    #3c0f0f 0%,
+    #3c0f0f 38%,
+    #3c0f0f 38%,
+    #902424 97%,
+    #a22929 100%
   );
 
   --button_bg-hover: linear-gradient(
@@ -18,15 +24,16 @@
 
   --profile_shadow: linear-gradient(
     180deg,
-    #777a7f 0%,
-    #bdbdbd 100%
+    #3c0f0f 0%,
+    #3c0f0f 38%,
+    #902424 97%,
+    #a22929 100%
   );
 
   --box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
 
-  --text-main: #202124;
-  --text-muted: #70747a;
-  --border-color: #d4d4d4;
+  --text-main: #ffffff;
+  --text-muted: #b0a0a0;
 }
 
 body {
