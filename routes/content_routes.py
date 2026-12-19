@@ -297,12 +297,26 @@ def edit_profile():
         return redirect(url_for("auth.login"))
     profile = get_user_profile(current_username) or {}
     if request.method == "POST":
-        full_name = (request.form.get("full_name") or "").strip()
+        full_name = (request.form.get("full_name") or profile.get("full_name") or "").strip()
         bio = (request.form.get("bio") or "").strip()
         if len(full_name) > 100 or len(bio) > 1000:
             flash("Profile fields are too long.", "error")
             return redirect(request.url)
-        if save_user_profile(current_username, full_name, bio):
+
+        profile_pic = None
+        avatar = request.files.get("profile_pic")
+        if avatar and avatar.filename:
+            original_name = secure_filename(avatar.filename)
+            extension = os.path.splitext(original_name)[1].lower()
+            if extension not in {".jpg", ".jpeg", ".png", ".webp"}:
+                flash("Unsupported profile picture type.", "error")
+                return redirect(request.url)
+            profile_folder = os.path.join(current_app.root_path, "static", "uploads", "profiles")
+            os.makedirs(profile_folder, exist_ok=True)
+            profile_pic = f"{uuid.uuid4().hex}{extension}"
+            avatar.save(os.path.join(profile_folder, profile_pic))
+
+        if save_user_profile(current_username, full_name, bio, profile_pic):
             flash("Profile updated successfully.", "success")
             return redirect(url_for("content.user_profile", username=current_username))
         flash("Unable to update profile.", "error")
