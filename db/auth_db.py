@@ -1,4 +1,5 @@
 from db import get_db_connection
+import mysql.connector
 
 def create_user(username, email, password_hash):
     """Creates a new user in the database."""
@@ -19,7 +20,8 @@ def create_user(username, email, password_hash):
         return f"An error occurred: {e}"
     finally:
         if connection.is_connected():
-            cursor.close()
+            if "cursor" in locals():
+                cursor.close()
             connection.close()
 
 def get_user_by_username(username):

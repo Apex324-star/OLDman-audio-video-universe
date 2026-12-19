@@ -1,9 +1,14 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OLDman - {{ user.name or user.username }}'s Profile</title>
+    <!-- Load style.css first for the navbar, then profile.css -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
     <link
       rel="stylesheet"
       href="{{ url_for('static', filename='css/profile.css') }}"
@@ -14,19 +19,20 @@
     />
   </head>
   <body>
-    <div class="welcome-container profile-container" style="margin-top: 40px">
+    {% include 'components/nav.html' %}
+    <div class="welcome-container profile-container profile-container--spaced">
       <!-- Cover Image -->
-      {% if user.cover_pic %}
+      {% if profile.cover_pic %}
       <img
         src="{{ url_for('static', filename='uploads/profiles/' + profile.cover_pic) }}"
-        alt="Cover"
+        alt="{{ profile.username }}'s cover"
         class="profile-cover"
       />
       {% else %}
       <img
         src="{{ url_for('static', filename='images/logo_without_bg.svg') }}"
-        alt="Cover"
-        class="profile-cover"
+        alt="OLDman cover"
+        class="profile-cover profile-cover--fallback"
       />
       {% endif %}
 
@@ -35,131 +41,291 @@
         {% if profile.profile_pic %}
         <img
           src="{{ url_for('static', filename='uploads/profiles/' + profile.profile_pic) }}"
-          alt="Avatar"
+          alt="{{ profile.username }}'s avatar"
           class="profile-avatar"
         />
         {% else %}
         <img
           src="{{ url_for('static', filename='images/logo_without_bg.svg') }}"
-          alt="Avatar"
-          class="profile-avatar"
+          alt="OLDman avatar"
+          class="profile-avatar profile-avatar--fallback"
         />
         {% endif %}
 
         <div class="profile-identity">
           <h2 class="profile-name">
-            {{ profile.full_name if profile.full_name else profile.username }}
+            <span id="profileDisplayName">
+              {{ profile.full_name if profile.full_name else profile.username }}
+            </span>
             {% if profile.is_verified %}
-            <span class="verified-badge" title="Verified Creator">✔</span>
+            <span class="verified-badge" title="Verified Creator">
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </span>
             {% endif %}
           </h2>
           <p class="profile-username">@{{ profile.username }}</p>
         </div>
 
-        <!-- Top Action (Edit Profile if own, Message if other) -->
+        <!-- Top Actions -->
         <div class="profile-top-action">
+          <input
+            type="file"
+            id="avatarInput"
+            accept="image/*"
+            class="visually-hidden-input"
+          />
+          <button
+            type="button"
+            id="changeAvatarBtn"
+            class="btn-primary action-btn"
+          >
+            Change Avatar
+          </button>
+
+          <button
+            type="button"
+            id="editBioBtn"
+            class="btn-secondary action-btn"
+          >
+            Edit Bio
+          </button>
+
+          {% if not is_own_profile and session.get('username') %}
+          <form action="{{ url_for('content.follow_user', username=profile.username) }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+            <button type="submit" id="followToggleBtn" class="btn-secondary action-btn">
+              {{ 'Following' if is_following else 'Follow' }}
+            </button>
+          </form>
+          {% endif %}
+<!-- 
+          <button
+            type="button"
+            id="shareProfileBtn"
+            class="btn-secondary action-btn"
+          >
+            Share
+          </button> -->
+
+          <!-- <button
+            type="button"
+            id="resetDemoBtn"
+            class="btn-secondary action-btn"
+          >
+            Reset Demo
+          </button> -->
+
           {% if is_own_profile %}
           <a
             href="{{ url_for('content.edit_profile') }}"
-            class="btn-primary"
-            style="
-              padding: 6px 14px;
-              font-size: 13px;
-              text-decoration: none;
-              border-radius: 6px;
-            "
+            class="btn-primary action-btn link-reset"
           >
             Edit Profile
           </a>
           {% else %}
-          <a href="#" class="message-icon-btn" title="Message">
-            <i class="fa-solid fa-comment"></i>
+          <a
+            href="#"
+            class="message-icon-btn"
+            title="Message"
+            aria-label="Message {{ profile.username }}"
+          >
+            <i class="fa-solid fa-comment" aria-hidden="true"></i>
           </a>
           {% endif %}
         </div>
       </div>
 
-      <!-- Bio Box Container -->
+      <p id="statusToast" class="status-toast" aria-live="polite"></p>
+
+      <!-- Bio Box Container + Inline Demo Editor -->
       <div class="bio-box">
-        <p class="bio-text">
+        <p id="bioText" class="bio-text">
           {{ profile.bio if profile.bio else "No bio added yet." }}
         </p>
+
+        <form id="bioEditorForm" class="bio-editor-form hidden">
+          <label for="editNameInput" class="editor-label">Display Name</label>
+          <input
+            type="text"
+            id="editNameInput"
+            class="editor-input"
+            placeholder="Enter display name"
+          />
+
+          <label for="editBioInput" class="editor-label">Bio</label>
+          <textarea
+            id="editBioInput"
+            rows="3"
+            class="editor-textarea"
+            placeholder="Write a short bio..."
+          ></textarea>
+
+          <div class="editor-actions">
+            <button type="submit" class="btn-primary action-btn">Save</button>
+            <button
+              type="button"
+              id="cancelBioBtn"
+              class="btn-secondary action-btn"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       </div>
 
       <!-- Stats Row (Followers / Following / Posts) -->
       <div class="profile-stats">
         <div class="stat-item">
           <span class="stat-label">Followers</span>
-          <span class="stat-value">{{ stats.followers_count }}</span>
+          <span id="followersCount" class="stat-value"
+            >{{ stats.followers_count }}</span
+          >
         </div>
-        <div class="stat-divider"></div>
+        <div class="stat-divider" aria-hidden="true"></div>
         <div class="stat-item">
           <span class="stat-label">Following</span>
           <span class="stat-value">{{ stats.following_count }}</span>
         </div>
-        <div class="stat-divider"></div>
+        <div class="stat-divider" aria-hidden="true"></div>
         <div class="stat-item">
           <span class="stat-label">Posts</span>
-          <span class="stat-value">{{ stats.content_count }}</span>
+          <span id="postsCount" class="stat-value"
+            >{{ stats.content_count }}</span
+          >
         </div>
       </div>
 
       <!-- Content Tabs -->
-      <div class="profile-tabs">
-        <button class="tab-btn active">Videos</button>
-        <button class="tab-btn">Shorts</button>
-        <button class="tab-btn">Audios</button>
+      <div class="profile-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="videos-tab">
+          Videos
+        </button>
+        <button type="button" class="tab-btn" data-tab="shorts-tab">
+          Shorts
+        </button>
+        <button type="button" class="tab-btn" data-tab="audios-tab">
+          Audios
+        </button>
       </div>
 
-      <!-- Videos Grid -->
-      {% if videos %}
-      <div class="video-grid">
-        {% for video in videos %}
-        <a
-          href="{{ url_for('content.play_video', video_id=video.id) }}"
-          class="video-card"
-          style="text-decoration: none; color: inherit"
-        >
-          <div class="video-thumb">
-            {% if video.thumbnail_url %}
-            <img
-              src="{{ url_for('static', filename='uploads/thumbnails/' + video.thumbnail_url) }}"
-              alt="{{ video.title }}"
-            />
-            {% else %}
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                height: 100%;
-                background: rgba(255, 255, 255, 0.05);
-              "
+      <!-- Tab Panels -->
+      <div class="tab-content">
+        <!-- Videos Tab -->
+        <div id="videos-tab" class="tab-panel active">
+          <div class="demo-post-bar">
+            <button
+              type="button"
+              id="toggleAddPostBtn"
+              class="btn-primary action-btn"
             >
-              <i class="fa-solid fa-play" style="font-size: 24px"></i>
+              + Add Demo Post
+            </button>
+          </div>
+
+          <form id="addDemoPostForm" class="demo-post-form hidden">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="postTitleInput" class="editor-label">Title</label>
+                <input
+                  type="text"
+                  id="postTitleInput"
+                  class="editor-input"
+                  placeholder="Demo video title"
+                  required
+                />
+              </div>
+              <div class="form-field">
+                <label for="postCategoryInput" class="editor-label"
+                  >Category</label
+                >
+                <input
+                  type="text"
+                  id="postCategoryInput"
+                  class="editor-input"
+                  value="Demo"
+                  placeholder="Category"
+                />
+              </div>
             </div>
-            {% endif %}
-          </div>
-          <div class="video-info">
-            <h4 class="video-title">{{ video.title }}</h4>
-            <span class="video-meta"
-              >{{ video.views_count }} views • {{ video.category }}</span
+
+            <div class="form-field">
+              <label for="postThumbInput" class="editor-label"
+                >Thumbnail (Optional)</label
+              >
+              <input
+                type="file"
+                id="postThumbInput"
+                accept="image/*"
+                class="editor-file"
+              />
+            </div>
+
+            <div class="editor-actions">
+              <button type="submit" class="btn-primary action-btn">
+                Publish Card
+              </button>
+              <button
+                type="button"
+                id="cancelPostBtn"
+                class="btn-secondary action-btn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          {% if videos %}
+          <div class="video-grid">
+            {% for video in videos %}
+            <a
+              href="{{ url_for('content.play_video', video_id=video.id) }}"
+              class="video-card link-reset"
             >
+              <div class="video-thumb">
+                {% if video.thumbnail_url %}
+                <img
+                  src="{{ url_for('static', filename='uploads/thumbnails/' + video.thumbnail_url) }}"
+                  alt="{{ video.title }}"
+                />
+                {% else %}
+                <div class="video-thumb-placeholder">
+                  <i
+                    class="fa-solid fa-play thumb-play-icon"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                {% endif %}
+              </div>
+              <div class="video-info">
+                <h4 class="video-title">{{ video.title }}</h4>
+                <span class="video-meta"
+                  >{{ video.views_count }} views • {{ video.category }}</span
+                >
+              </div>
+            </a>
+            {% endfor %}
           </div>
-        </a>
-        {% endfor %}
+          {% else %}
+          <div class="video-grid"></div>
+          <p id="emptyVideosMsg" class="empty-state-msg">
+            No content uploaded yet.
+          </p>
+          {% endif %}
+        </div>
+
+        <!-- Shorts Tab -->
+        <div id="shorts-tab" class="tab-panel">
+          <p class="empty-state-msg">No shorts available yet.</p>
+        </div>
+
+        <!-- Audios Tab -->
+        <div id="audios-tab" class="tab-panel">
+          <p class="empty-state-msg">No audios available yet.</p>
+        </div>
       </div>
-      {% else %}
-      <div
-        style="
-          text-align: center;
-          padding: 40px;
-          color: rgba(255, 255, 255, 0.6);
-        "
-      >
-        <p>No content uploaded yet.</p>
-      </div>
-      {% endif %}
     </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
   </body>
 </html>

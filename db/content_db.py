@@ -1,5 +1,7 @@
 from db import get_db_connection
-def save_user_video(username, title, description, visibility, media_file, thumbnail, category):
+
+
+def save_user_video(username, title, description, visibility, media_file, thumbnail, category, media_type="video"):
     """Saves uploaded video metadata to the database."""
     connection = get_db_connection()
     if not connection:
@@ -8,10 +10,13 @@ def save_user_video(username, title, description, visibility, media_file, thumbn
         cursor = connection.cursor()
         query = """
             INSERT INTO user_videos 
-            (username, title, description, visibility, video_url, thumbnail_url, category) 
-            VALUES (%s, %s, %s, %s, %s, %s, %s)
+            (username, title, description, visibility, video_url, thumbnail_url, category, media_type)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """
-        cursor.execute(query, (username, title, description, visibility, media_file, thumbnail, category))
+        cursor.execute(
+            query,
+            (username, title, description, visibility, media_file, thumbnail, category, media_type),
+        )
         connection.commit()
         return True
     except Exception as e:
@@ -30,8 +35,9 @@ def get_all_videos(limit=20):
         try:
             cursor = connection.cursor(dictionary=True)
             cursor.execute("""
-                SELECT id, username, title, description, video_url, thumbnail_url, category, views_count, created_at 
-                FROM user_videos 
+                SELECT id, username, title, description, video_url, thumbnail_url, category, media_type, views_count, created_at
+                FROM user_videos
+                WHERE visibility = 'public'
                 ORDER BY created_at DESC 
                 LIMIT %s
             """, (limit,))
@@ -193,7 +199,7 @@ def get_random_feed_videos(current_username=None, limit=50):
         cursor = connection.cursor(dictionary=True)
         # If you want to see your own uploads too during testing, remove the username exclusion:
         query = """
-            SELECT * FROM user_videos 
+            SELECT * FROM user_videos
             WHERE visibility = 'public'
             ORDER BY RAND() 
             LIMIT %s
@@ -326,14 +332,23 @@ def get_user_by_username(username):
             cursor.close()
             connection.close()
 
-def get_user_videos_by_username(username):
+def get_user_videos_by_username(username, include_private=False):
     """Fetches all media uploads associated with a specific username."""
     connection = get_db_connection()
     if not connection:
         return []
     try:
         cursor = connection.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM user_videos WHERE username = %s ORDER BY created_at DESC", (username,))
+        if include_private:
+            cursor.execute(
+                "SELECT * FROM user_videos WHERE username = %s ORDER BY created_at DESC",
+                (username,),
+            )
+        else:
+            cursor.execute(
+                "SELECT * FROM user_videos WHERE username = %s AND visibility = 'public' ORDER BY created_at DESC",
+                (username,),
+            )
         return cursor.fetchall()
     except Exception as e:
         print("Error fetching user videos by username:", e)
