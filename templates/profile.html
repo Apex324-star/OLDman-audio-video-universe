@@ -68,14 +68,6 @@
 
         <!-- Top Actions -->
         <div class="profile-top-action">
-          {% if is_own_profile %}
-          <a href="{{ url_for('content.edit_profile') }}" class="btn-primary action-btn link-reset">
-            Change Avatar
-          </a>
-          <button type="button" id="editBioBtn" class="btn-secondary action-btn">
-            Edit Bio
-          </button>
-          {% endif %}
           {% if not is_own_profile and session.get('username') %}
           <form action="{{ url_for('content.follow_user', username=profile.username) }}" method="POST">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
@@ -84,15 +76,22 @@
             </button>
           </form>
           {% endif %}
-          {% if not is_own_profile %}
+<!-- 
           <button
             type="button"
             id="shareProfileBtn"
             class="btn-secondary action-btn"
           >
             Share
-          </button>
-          {% endif %}
+          </button> -->
+
+          <!-- <button
+            type="button"
+            id="resetDemoBtn"
+            class="btn-secondary action-btn"
+          >
+            Reset Demo
+          </button> -->
 
           {% if is_own_profile %}
           <a
@@ -121,29 +120,6 @@
         <p id="bioText" class="bio-text">
           {{ profile.bio if profile.bio else "No bio added yet." }}
         </p>
-        {% if is_own_profile %}
-        <form
-          id="bioEditorForm"
-          action="{{ url_for('content.edit_profile') }}"
-          method="POST"
-          class="bio-editor-form hidden"
-        >
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-          <input type="hidden" name="full_name" value="{{ profile.full_name or profile.username }}" />
-          <label for="editBioInput" class="editor-label">Bio</label>
-          <textarea
-            id="editBioInput"
-            name="bio"
-            rows="3"
-            maxlength="1000"
-            class="editor-textarea"
-          >{{ profile.bio or '' }}</textarea>
-          <div class="editor-actions">
-            <button type="submit" class="btn-primary action-btn">Save</button>
-            <button type="button" id="cancelBioBtn" class="btn-secondary action-btn">Cancel</button>
-          </div>
-        </form>
-        {% endif %}
       </div>
 
       <!-- Stats Row (Followers / Following / Posts) -->
@@ -185,13 +161,6 @@
       <div class="tab-content">
         <!-- Videos Tab -->
         <div id="videos-tab" class="tab-panel active">
-          {% if is_own_profile %}
-          <div class="demo-post-bar">
-            <a href="{{ url_for('content.upload') }}" class="btn-primary action-btn link-reset">
-              Upload Media
-            </a>
-          </div>
-          {% endif %}
           {% if videos %}
           <div class="video-grid">
             {% for video in videos %}
