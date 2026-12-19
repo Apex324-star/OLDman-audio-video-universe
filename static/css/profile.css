@@ -1,13 +1,13 @@
 :root {
-  --main-bg-color: #e9e9e6;
-  --card-bg: #fbfbfa;
-  --border-color: #d8d8d3;
-  --accent-color: #34363a;
-  --accent-hover: #202226;
-  --text-main: #242529;
-  --text-muted: #74767b;
-  --box-shadow: 0 12px 32px rgba(31, 32, 35, 0.10);
-  --banner-bg: linear-gradient(135deg, #303236 0%, #6d7075 58%, #c8c8c3 100%);
+  --main-bg-color: #ececec;
+  --card-bg: #f8f8f8;
+  --border-color: #d4d4d4;
+  --accent-color: #5f6368;
+  --accent-hover: #45484d;
+  --text-main: #202124;
+  --text-muted: #6f7378;
+  --box-shadow: 0 10px 30px rgba(32, 33, 36, 0.12);
+  --banner-bg: linear-gradient(135deg, #777a7f 0%, #b9b9b9 55%, #ededed 100%);
 }
 
 body {
@@ -39,7 +39,7 @@ body {
   object-fit: cover;
   background: var(--banner-bg);
   display: block;
-  filter: grayscale(35%) contrast(92%);
+  filter: grayscale(100%);
 }
 
 /* Profile Header */
