@@ -1,11 +1,11 @@
 :root {
-  --main-bg-color: #1a0f0f;
-  --card-bg: #241414;
-  --border-color: #3d2222;
-  --accent-color: #e53935;
-  --text-main: #ffffff;
-  --text-muted: #b5a2a2;
-  --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --main-bg-color: #ececec;
+  --card-bg: #f8f8f8;
+  --border-color: #d4d4d4;
+  --accent-color: #62666b;
+  --text-main: #202124;
+  --text-muted: #70747a;
+  --box-shadow: 0 8px 24px rgba(32, 33, 36, 0.12);
 }
 
 body.feeds-body {

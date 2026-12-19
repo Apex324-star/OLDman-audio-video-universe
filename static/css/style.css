@@ -1,12 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
 
 :root {
-  --main_gradient: linear-gradient: (
-      to bottom,
-      rgb(27, 16, 16) 0%,
-      rgba(29, 15, 15, 0.95) 27%,
-      rgba(42, 11, 11, 0.49) 55%
-    );
+  --main_gradient: linear-gradient(180deg, #34373b 0%, #ececec 100%);
   --button_bg: linear-gradient(
     180deg,
     #2a0b0b 0%,
@@ -22,7 +17,7 @@
 
   --small_elements_bk: linear-gradient(180deg, #4c1313 23%, #b22d2d 100%);
 
-  --brand-back: #1e1e1e;
+  --brand-back: #34373b;
   --card_gradient: linear-gradient(
     180deg,
     #331212 9%,
@@ -31,13 +26,13 @@
   );
   --audio-nota: linear-gradient(180deg, #4c1313 23%, #b22d2d 100%);
   --blured: linear-gradient(90deg, #45111188 0%, #231414 100%);
-  --surface: #1e1513;
-  --surface-raised: #2a1a17;
-  --border: #4a2420;
-  --text: #f3ece9;
-  --text-muted: #a89490;
-  --accent-color: #3c1717e3;
-  --accent-color-hover: #3c1717c0;
+  --surface: #f8f8f8;
+  --surface-raised: #ffffff;
+  --border: #d4d4d4;
+  --text: #202124;
+  --text-muted: #70747a;
+  --accent-color: #62666b;
+  --accent-color-hover: #45484d;
   --accent-teal: #5eead4;
   --error: #ff5c6c;
   --success: #5eead4;
@@ -96,10 +91,10 @@ i {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--brand-crimson);
+  background-color: #34373b;
   min-height: 100vh;
   background:
-    linear-gradient(rgba(60, 23, 23, 0.75), rgba(22, 16, 15, 0.75)),
+    linear-gradient(rgba(52, 55, 59, 0.78), rgba(236, 236, 236, 0.68)),
     url(/static/images/caset_image.jpg);
   background-position: center;
   background-attachment: fixed;
