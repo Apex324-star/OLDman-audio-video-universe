@@ -17,131 +17,110 @@
       href="{{ url_for('static', filename='css/upload.css') }}"
     />
   </head>
-  <body class="upload-page">
-    {% include 'components/nav.html' %}
+  <body>
+    <div class="upload-container">
+      <!-- Options button -->
+      <button class="options-menu-btn" title="Options">
+        <i class="fa-solid fa-ellipsis-vertical"></i>
+      </button>
 
-    <main class="upload-shell">
-      <div class="upload-container">
-        <!-- Options button -->
-        <button
-          type="button"
-          class="options-menu-btn"
-          title="Options"
-          aria-label="Upload options"
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="flash-messages" style="margin-bottom: 15px">
+        {% for category, message in messages %}
+        <p
+          class="status_text"
+          style="color: {% if category == 'error' %}#ff4d4d{% else %}#4bb543{% endif %}; font-size: 14px; text-align: center; font-weight: 500;"
         >
-          <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
-        </button>
+          {{ message }}
+        </p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
 
-        <!-- Flash Messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        <div class="flash-messages">
-          {% for category, message in messages %}
-          <p
-            class="status_text status_text--{{ category }}"
-            role="status"
-          >
-            {{ message }}
-          </p>
-          {% endfor %}
+      <!-- Fixed Blueprint route -->
+      <form
+        action="{{ url_for('content.upload') }}"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <!-- Thumbnail Upload Box -->
+        <div class="thumbnail-box">
+          <input
+            type="file"
+            name="thumbnail"
+            id="thumb-file"
+            accept="image/*"
+            hidden
+          />
+          <label for="thumb-file" class="thumbnail-label">
+            <span class="plus-sign">+</span>
+            <span class="thumb-text">ADD THUMBNAIL</span>
+          </label>
         </div>
-        {% endif %}
-        {% endwith %}
 
-        <form
-          id="uploadMediaForm"
-          action="{{ url_for('content.upload') }}"
-          method="POST"
-          enctype="multipart/form-data"
-        >
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
-          <!-- Thumbnail Upload Box -->
-          <div class="thumbnail-box">
-            <input
-              type="file"
-              name="thumbnail"
-              id="thumb-file"
-              accept="image/*"
-              hidden
-            />
-            <label for="thumb-file" class="thumbnail-label">
-              <img
-                id="thumb-preview"
-                class="thumbnail-preview hidden"
-                alt="Selected thumbnail preview"
-              />
-              <span class="thumbnail-placeholder">
-                <span class="plus-sign" aria-hidden="true">+</span>
-                <span class="thumb-text">ADD THUMBNAIL</span>
-              </span>
-            </label>
-          </div>
+        <!-- Media File Selector (Audio/Video) -->
+        <div class="media-file-box">
+          <input
+            type="file"
+            name="media_file"
+            id="media-file-input"
+            accept="audio/*,video/*"
+            hidden
+            required
+          />
+          <label for="media-file-input" class="media-file-label">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Select Audio or Video File</span>
+          </label>
+        </div>
 
-          <!-- Media File Selector (Audio/Video) -->
-          <div class="media-file-box">
+        <!-- Main Content Area (Inputs + Visibility) -->
+        <div class="upload-content-grid">
+          <!-- Left Side: Inputs -->
+          <div class="upload-inputs-group">
             <input
-              type="file"
-              name="media_file"
-              id="media-file-input"
-              accept="audio/*,video/*"
-              hidden
+              type="text"
+              name="title"
+              placeholder="Audio/Video Title"
+              class="custom-input"
               required
             />
-            <label for="media-file-input" class="media-file-label">
-              <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
-              <span id="media-file-name">Select Audio or Video File</span>
-            </label>
+            <textarea
+              name="description"
+              placeholder="Add Description"
+              class="custom-input custom-textarea"
+              rows="3"
+            ></textarea>
           </div>
 
-          <!-- Main Content Area (Inputs + Visibility) -->
-          <div class="upload-content-grid">
-            <!-- Left Side: Inputs -->
-            <div class="upload-inputs-group">
-              <input
-                type="text"
-                name="title"
-                placeholder="Audio/Video Title"
-                class="custom-input"
-                required
-              />
-              <textarea
-                name="description"
-                placeholder="Add Description"
-                class="custom-input custom-textarea"
-                rows="3"
-              ></textarea>
-            </div>
+          <!-- Right Side: Visibility Section -->
+          <div class="visibility-group">
+            <span class="visiblity-label-title">Visibility</span>
 
-            <!-- Right Side: Visibility Section -->
-            <div class="visibility-group">
-              <span class="visibility-label-title">Visibility</span>
+            <div class="visibility-buttons">
+              <label class="vis-pill">
+                <input type="radio" name="visibility" value="private" />
+                <span>Private</span>
+              </label>
 
-              <div class="visibility-buttons" role="radiogroup" aria-label="Visibility">
-                <label class="vis-pill">
-                  <input type="radio" name="visibility" value="private" />
-                  <span>Private</span>
-                </label>
-
-                <label class="vis-pill">
-                  <input type="radio" name="visibility" value="public" checked />
-                  <span>Public</span>
-                </label>
-              </div>
+              <label class="vis-pill">
+                <input type="radio" name="visibility" value="public" checked />
+                <span>Public</span>
+              </label>
             </div>
           </div>
-
-          <!-- POST Button -->
-          <button type="submit" class="post-btn">POST</button>
-        </form>
-
-        <!-- Bottom Progress Line -->
-        <div class="upload-progress-line" aria-hidden="true">
-          <div class="upload-progress-fill"></div>
         </div>
-      </div>
-    </main>
+
+        <!-- POST Button -->
+        <button type="submit" class="post-btn">POST</button>
+      </form>
+
+      <!-- Bottom Progress Line -->
+      <div class="upload-progress-line"></div>
+    </div>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
   </body>
 </html>

@@ -1,5 +1,4 @@
 import os
-import uuid
 from flask import (
     Blueprint, 
     render_template, 
@@ -8,8 +7,7 @@ from flask import (
     url_for, 
     session, 
     flash, 
-    current_app,
-    abort,
+    current_app
 )
 from werkzeug.utils import secure_filename
 
@@ -66,10 +64,6 @@ def upload():
         description = request.form.get("description")
         visibility = request.form.get("visibility", "public")
         category = request.form.get("category", "General")
-        title = (title or "").strip()
-        if not title:
-            flash("A title is required.", "error")
-            return redirect(request.url)
         
         # Retrieve uploaded file objects from the form request
         file = request.files.get("media_file")
@@ -81,25 +75,9 @@ def upload():
             return redirect(request.url)
             
         if file:
-            original_name = secure_filename(file.filename)
-            extension = os.path.splitext(original_name)[1].lower()
-            allowed_extensions = {
-                ".mp4", ".webm", ".mov", ".mkv", ".avi",
-                ".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac",
-            }
-            if extension not in allowed_extensions:
-                flash("Unsupported media file type.", "error")
-                return redirect(request.url)
-
-            filename = f"{uuid.uuid4().hex}{extension}"
-            thumbnail_name = None
-            if thumbnail_file and thumbnail_file.filename:
-                thumb_original = secure_filename(thumbnail_file.filename)
-                thumb_extension = os.path.splitext(thumb_original)[1].lower()
-                if thumb_extension not in {".jpg", ".jpeg", ".png", ".webp"}:
-                    flash("Unsupported thumbnail file type.", "error")
-                    return redirect(request.url)
-                thumbnail_name = f"{uuid.uuid4().hex}{thumb_extension}"
+            # Sanitize filenames to prevent path traversal security vulnerabilities
+            filename = secure_filename(file.filename)
+            thumbnail_name = secure_filename(thumbnail_file.filename) if thumbnail_file else None
             
             # 1. Save Primary Media File to static/uploads/media/
             upload_folder = os.path.join(current_app.root_path, "static", "uploads", "media")
@@ -113,8 +91,8 @@ def upload():
                 thumb_folder = os.path.join(current_app.root_path, "static", "uploads", "thumbnails")
                 os.makedirs(thumb_folder, exist_ok=True)
                 thumbnail_file.save(os.path.join(thumb_folder, thumbnail_name))
-
-            media_type = "audio" if extension in {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".flac"} else "video"
+            else:
+                thumbnail_name = None
                 
             # 3. Save Metadata & File References into MySQL Database
             success = save_user_video(
@@ -124,20 +102,13 @@ def upload():
                 visibility=visibility,
                 media_file=filename,
                 thumbnail=thumbnail_name,
-                category=category,
-                media_type=media_type,
+                category=category
             )
             
             if success:
                 flash("Video uploaded successfully!", "success")
                 return redirect(url_for("content.feed"))
             else:
-                try:
-                    os.remove(file_path)
-                    if thumbnail_name:
-                        os.remove(os.path.join(thumb_folder, thumbnail_name))
-                except OSError:
-                    pass
                 flash("Database error while saving video.", "error")
                 
     return render_template("upload.html")
@@ -153,10 +124,6 @@ def play_video(video_id):
     Also fetches a list of videos to display on the side recommended sidebar.
     """
     video = get_video_by_id(video_id)
-    if not video:
-        abort(404)
-    if video["visibility"] != "public" and session.get("username") != video["username"]:
-        abort(404)
     all_videos = get_all_videos()
     return render_template("media_player.html", current_video=video, videos=all_videos)
 
@@ -228,14 +195,7 @@ def user_profile(username):
 
     followers_count, following_count = get_follow_counts(username)
 
-    profile_details = get_user_profile(username) or {}
-    profile = dict(user)
-    profile.update({k: v for k, v in profile_details.items() if k != "username"})
-
-    all_uploads = get_user_videos_by_username(
-        username,
-        include_private=(current_username == username),
-    )
+    all_uploads = get_user_videos_by_username(username)
     posts_count = len(all_uploads)
 
     user_videos = [u for u in all_uploads if u.get("media_type", "video") == "video"]
@@ -251,8 +211,8 @@ def user_profile(username):
 
     return render_template(
         "profile.html",
-        profile=profile,
-        user=profile,
+        profile=user,
+        user=user,
         stats=stats,  # <-- Pass the stats dictionary here
         is_own_profile=is_own_profile,
         is_following=is_following,
@@ -289,20 +249,10 @@ def follow_user(username):
 # =========================================================================
 @content_bp.route("/profile/edit", methods=["GET", "POST"])
 def edit_profile():
-    """Edit the logged-in user's public profile."""
+    """Temporary route for editing user profile."""
     current_username = session.get("username")
     if not current_username:
         flash("Please log in to edit your profile.", "error")
         return redirect(url_for("auth.login"))
-    profile = get_user_profile(current_username) or {}
-    if request.method == "POST":
-        full_name = (request.form.get("full_name") or "").strip()
-        bio = (request.form.get("bio") or "").strip()
-        if len(full_name) > 100 or len(bio) > 1000:
-            flash("Profile fields are too long.", "error")
-            return redirect(request.url)
-        if save_user_profile(current_username, full_name, bio):
-            flash("Profile updated successfully.", "success")
-            return redirect(url_for("content.user_profile", username=current_username))
-        flash("Unable to update profile.", "error")
-    return render_template("edit_profile.html", profile=profile)
+        
+    return "<h1>Edit Profile Page (Under Construction)</h1>"
