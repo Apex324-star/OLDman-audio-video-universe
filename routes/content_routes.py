@@ -253,7 +253,8 @@ def user_profile(username):
         "profile.html",
         profile=profile,
         user=profile,
-        stats=stats,  # <-- Pass the stats dictionary here
+        stats=stats,
+        videos=user_videos,
         is_own_profile=is_own_profile,
         is_following=is_following,
         followers_count=followers_count,
